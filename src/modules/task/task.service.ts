@@ -1,39 +1,33 @@
 import { Injectable } from '@nestjs/common';
-
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Task } from 'src/task/task.entity';
 @Injectable()
 export class TaskService {
-  getTask(id: string) {
-    console.log(id);
-    return {
-      name: 'Task 1',
-      description: 'Description of Task 1',
-      createdAt: new Date().toISOString(),
-      completedAt: null,
-      userId: 1,
-    };
+  constructor(
+    @InjectRepository(Task)
+    private taskRepository: Repository<Task>,
+  ) {}
+
+  getAllTasks() {
+    return this.taskRepository.find({ relations: ['user'] });
   }
-  createTask(body: any) {
-    console.log(body);
-    return {
-      name: 'Task 1',
-      description: 'Description of Task 1',
-      createdAt: new Date().toISOString(),
-      completedAt: null,
-      userId: 1,
-    };
+  findOne(id: number) {
+    return this.taskRepository.findOne({ where: { id }, relations: ['user'] });
   }
-  updateTask(id: string, body: any) {
-    console.log(body);
-    return {
-      name: 'Task 1',
-      description: 'Description of Task 1',
-      createdAt: new Date().toISOString(),
-      completedAt: null,
-      userId: 1,
-    };
+
+  createTask(taskData: Partial<Task>) {
+    const task = this.taskRepository.create(taskData);
+    return { message: `Task with id ${task.id} has been created` };
   }
-  deleteTask(id: string) {
-    console.log(id);
-    return { message: 'success' };
+
+  async updateTask(id: number, taskData: Partial<Task>) {
+    await this.taskRepository.update(id, taskData);
+    return { message: `Task with id ${id} has been updated` };
+  }
+
+  async deleteTask(id: number) {
+    await this.taskRepository.delete(id);
+    return { message: `Task with id ${id} has been deleted` };
   }
 }
