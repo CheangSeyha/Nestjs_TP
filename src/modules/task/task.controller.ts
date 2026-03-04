@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { TaskService } from './task.service';
 import {
@@ -18,8 +19,13 @@ import {
 export class TasksController {
   constructor(private readonly taskService: TaskService) {}
 
+  @Get('/')
+  getAll() {
+    return this.taskService.getAllTasks();
+  }
+
   @Get('/:id')
-  getTask(@Param('id') id: number) {
+  getTask(@Param('id', ParseIntPipe) id: number) {
     return this.taskService.findOne(id);
   }
   @Post('/')
@@ -28,20 +34,23 @@ export class TasksController {
   }
 
   @Patch('/:id/done')
-  markTaskAsDone(@Body() body: markTaskAsDoneDto, @Param('id') id: number) {
-    return this.taskService.updateTask(id, body);
+  markTaskAsDone(
+    @Body() _body: markTaskAsDoneDto,
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    return this.taskService.markDone(id);
   }
 
   @Patch('/:id/pending')
   markTaskAsPending(
-    @Body() body: markTaskAsPendingDto,
-    @Param('id') id: number,
+    @Body() _body: markTaskAsPendingDto,
+    @Param('id', ParseIntPipe) id: number,
   ) {
-    return this.taskService.updateTask(id, body);
+    return this.taskService.markPending(id);
   }
 
   @Delete('/:id')
-  deleteTask(@Param('id') id: number) {
+  deleteTask(@Param('id', ParseIntPipe) id: number) {
     return this.taskService.deleteTask(id);
   }
 }

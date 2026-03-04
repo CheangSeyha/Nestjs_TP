@@ -25,11 +25,17 @@ export class UserService {
 
   async updateUser(id: number, userData: Partial<User>) {
     await this.userRepository.update(id, userData);
-    return { message: `User with id ${id} has been updated` };
+    return {
+      message: `User with id ${id} has been updated`,
+      user: await this.findOne(id),
+    };
   }
 
   async deleteUser(id: number) {
     await this.userRepository.delete(id);
-    return { message: `User with id ${id} has been deleted` };
+    return {
+      message: `User with id ${id} has been deleted`,
+      user: await this.findOne(id),
+    };
   }
 }

@@ -6,9 +6,11 @@ import {
   Body,
   Patch,
   Delete,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { createUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Controller('users')
 export class UsersController {
@@ -20,7 +22,7 @@ export class UsersController {
   }
 
   @Get('/:id')
-  getUser(@Param('id') userid: number) {
+  getUser(@Param('id', ParseIntPipe) userid: number) {
     return this.userService.findOne(userid);
   }
 
@@ -30,12 +32,15 @@ export class UsersController {
   }
 
   @Patch('/:id')
-  updateUser(@Param('id') userid: number, @Body() body: createUserDto) {
+  updateUser(
+    @Param('id', ParseIntPipe) userid: number,
+    @Body() body: UpdateUserDto,
+  ) {
     return this.userService.updateUser(userid, body);
   }
 
   @Delete('/:id')
-  deleteUser(@Param('id') userid: number) {
+  deleteUser(@Param('id', ParseIntPipe) userid: number) {
     return this.userService.deleteUser(userid);
   }
 }

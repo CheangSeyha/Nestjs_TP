@@ -12,14 +12,6 @@ export class createTaskDto {
   userId: number;
 }
 
-export class markTaskAsDoneDto {
-  @IsNotEmpty()
-  @IsInt()
-  id: number;
-}
+export class markTaskAsDoneDto {}
 
-export class markTaskAsPendingDto {
-  @IsNotEmpty()
-  @IsInt()
-  id: number;
-}
+export class markTaskAsPendingDto {}
