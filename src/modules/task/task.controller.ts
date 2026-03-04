@@ -9,11 +9,12 @@ import {
   ParseIntPipe,
 } from '@nestjs/common';
 import { TaskService } from './task.service';
+import { createTaskDto } from './dto/create-task.dto';
 import {
-  createTaskDto,
   markTaskAsDoneDto,
   markTaskAsPendingDto,
-} from './dto/create-task.dto';
+  updateTaskDto,
+} from './dto/update-task.dto';
 
 @Controller('tasks')
 export class TasksController {
@@ -47,6 +48,14 @@ export class TasksController {
     @Param('id', ParseIntPipe) id: number,
   ) {
     return this.taskService.markPending(id);
+  }
+
+  @Patch('/:id')
+  updateTask(
+    @Body() body: Partial<updateTaskDto>,
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    return this.taskService.updateTask(id, body);
   }
 
   @Delete('/:id')
